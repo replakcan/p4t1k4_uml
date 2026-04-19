@@ -1,0 +1,24 @@
+@startuml patika
+
+class University
+class Classroom
+class StudyOffice
+class Department
+class Office
+abstract class Employee
+class Professor
+class Officer
+
+Employee <|-- Professor
+Employee <|-- Officer
+
+University "1" *-- "0..*" Classroom
+University "1" *-- "0..*" StudyOffice
+University "1" *-- "0..*" Department
+University "1" *-- "0..*" Employee
+
+Department "1" *-- "0..*" Office
+
+Employee "0..*" --> "1" Office : works in
+
+@enduml
